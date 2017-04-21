@@ -17,11 +17,11 @@ This task contains one or more handlebars-based task templates that are populate
 This is one of the more complex tasks, but one of the most powerful -- once you get comfortable with it, you'll be reaching for this task often.
 
 Say you have a page that has a number of products on it. For each product anchor tag, you'd like to navigate to the product's url and scrape content from it. With the TemplatedSubFlow you can do this easily:
-```JSON
+``` JSON
 {
    "name": "TemplatedSubFlow",
    "selector": ".products a",
-   "taskTemplates: [
+   "taskTemplates": [
      {
         "name": "Navigate",
         "url": "{{href}}"

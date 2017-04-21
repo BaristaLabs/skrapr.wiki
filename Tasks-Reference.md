@@ -1,1 +1,50 @@
-test123
+# AddAnchorsAsTargets
+
+This task can be used to add a number of anchors to pages that will be navigated to by the main task flow.
+
+Example:
+``` JSON
+{
+  "name": "AddAnchorsAsTargets",
+  "selector": "my-class a"
+}
+```
+
+# TemplatedSubFlow
+
+This task contains one or more handlebars-based task templates that are populated with data from attributes defined on elements matching the selector.
+
+This is one of the more complex tasks, but one of the most powerful -- once you get comfortable with it, you'll be reaching for this task often.
+
+Say you have a page that has a number of products on it. For each product, you want to perform a number of actions. 
+
+Properties:
+ - ```shuffle``` - A boolean indicates that the created flows will be shuffled prior to executing. This makes it so that flows aren't executed sequentially.
+ - ```taskTemplates``` - An array of task templates. Double curly brace enclosed tokens will be replaced with corresponding attribute values.
+    
+    The following built-in tokens are also available:
+    - ```$index``` - The 0-based index of the selected element
+    - ```$oneBasedIndex``` - The 1-based index of the selected element (great for nth-of-type or nth-child selectors)
+    - ```$title``` - The title of the current page
+    - ```$url``` - The url of the current page
+
+Example:
+``` JSON
+{
+  "name": "TemplatedSubFlow",
+  "selector": ".thumb-grid a.name",
+  "shuffle": true,
+  "taskTemplates": [
+    {
+      "name": "Navigate",
+      "url": "{{href}}",
+      "referrer": "{{$url}}"
+    },
+    {
+      "name": "Assert",
+      "assertion": "document.location.toString() === '{{href}}'",
+      "message": "Expected current url to be {{href}}"
+    }
+  ]
+}
+```

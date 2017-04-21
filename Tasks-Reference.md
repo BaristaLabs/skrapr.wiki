@@ -37,7 +37,7 @@ The ```{{href}}``` token will be replaced by the href="..." attribute on the .pr
 
 Properties:
  - ```shuffle``` - A boolean indicates that the created flows will be shuffled prior to executing. This makes it so that flows aren't executed sequentially.
- - ```taskTemplates``` - An array of task templates. Double curly brace enclosed tokens will be replaced with corresponding attribute values.
+ - ```taskTemplates``` - An array of tasks, any available task can be used. Double curly brace enclosed tokens will be replaced with corresponding attribute values.
     
     The following built-in tokens are also available:
     - ```$index``` - The 0-based index of the selected element

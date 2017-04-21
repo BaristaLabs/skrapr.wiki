@@ -1,3 +1,5 @@
+Every action in Skrapr is performed by a Task in a Skrapr definition.
+
 # AddAnchorsAsTargets
 
 This task can be used to add a number of anchors to pages that will be navigated to by the main task flow.

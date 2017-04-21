@@ -4,7 +4,10 @@ Every action in Skrapr is performed by a Task in a Skrapr definition.
 
 This task can be used to add a number of anchors to pages that will be navigated to by the main task flow.
 
-Example:
+### Properties: 
+ - ```selector``` - The CSS Selector to the anchor tags whose href="..." attribute value will be added to the main task flow. Non-anchors will be ignored.
+
+### Example:
 ``` JSON
 {
   "name": "AddAnchorsAsTargets",
@@ -37,7 +40,9 @@ Say you have a page that has a number of products on it. For each product anchor
 
 The ```{{href}}``` token will be replaced by the href="..." attribute on the .products anchor. All attributes can be used.
 
-Properties:
+> Failed Assertions and Navigation errors will cause the subflow to be added to the bottom of the queue.
+
+### Properties:
  - ```shuffle``` - A boolean indicates that the created flows will be shuffled prior to executing. This makes it so that flows aren't executed sequentially.
  - ```taskTemplates``` - An array of tasks, any available task can be used. Double curly brace enclosed tokens will be replaced with corresponding attribute values.
     
@@ -47,7 +52,7 @@ Properties:
     - ```$title``` - The title of the current page
     - ```$url``` - The url of the current page
 
-Example:
+### Example:
 ``` JSON
 {
   "name": "TemplatedSubFlow",

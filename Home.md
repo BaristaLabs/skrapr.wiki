@@ -8,6 +8,11 @@ Resources:
 
 The definition file is where you'll get started.
 
+### [Rules Reference](Rules-Reference)
+
+Rules are conditions that are evaluated on the state of the browser after each task completes on the main flow. Use rules to define dynamic behavior based on page state. 
+
 ### [Tasks Reference](Tasks-Reference)
 
 The main item of work in Skrapr is the Task. You'll create many tasks to perform various skraping functions. Most tasks are simple, some are complex. 
+

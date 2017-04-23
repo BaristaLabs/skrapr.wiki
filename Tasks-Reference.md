@@ -20,6 +20,28 @@ This task can be used to add a number of anchors to pages that will be navigated
 }
 
 ```
+# Inject Script Element
+
+This task injects the specified script onto the current page. Useful to ensure that a library is present on the page to provide behavior to other tasks.
+
+### Properties:
+ - ```condition``` - An optional javascript expression that is evaluated to determine if the script should be injected.
+ - ```async``` - Sets the value of the 'async' attribute of the injected script tag
+ - ```contents`` - Sets the contents of the script tag, the actual script if src is not defined.
+ - ```type``` Sets the value of the 'type' attribute of the injected script tag. Defaults to 'text/javascript'
+ - ```scriptUrl``` Sets the value of the 'src' attribute of the injected script tag. Note: Browsers will disregard the script contents if the src is specified.
+
+### Example:
+Injects URI.js onto the page if it is not already present.
+
+``` JSON
+{
+  "name": "InjectScriptElement",
+  "condition": "window['URI'] === undefined;",
+  "scriptUrl": "https://cdnjs.cloudflare.com/ajax/libs/URI.js/1.18.10/URI.min.js",
+}
+```
+
 # InjectStyleElement
 
 This task injects the specified stylesheet onto the current page. Useful to highlight elements for debugging purposes, or perhaps to illustrate certain content prior to a PrintToPDF or Screenshot task.

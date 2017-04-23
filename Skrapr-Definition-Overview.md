@@ -18,9 +18,9 @@ Here's an example definition that automates google searches:
       "urlPattern": "^https://www.google.com/?$",
       "tasks": [
         {
-          "name": "HumanTypeTask",
+          "name": "HumanType",
           "selector": "input.gsfi",
-          "text": "Hello, world!{Enter}"
+          "input": "Hello, +world{!}{Enter}"
         }
       ]
     }

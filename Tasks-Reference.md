@@ -20,7 +20,7 @@ This task can be used to add a number of anchors to pages that will be navigated
 }
 
 ```
-# Inject Script Element
+# InjectScriptElement
 
 This task injects the specified script onto the current page. Useful to ensure that a library is present on the page to provide behavior to other tasks.
 

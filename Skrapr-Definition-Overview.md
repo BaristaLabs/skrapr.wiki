@@ -5,8 +5,12 @@ Here's an example definition that automates google searches:
 ``` JSON
 {
   "name": "Google",
-  "startUrls": [
-    "https://www.google.com"
+  "startup": [
+    {
+      "name": "Navigate",
+      "url": "https://www.google.com",
+      "force": true
+    }
   ],
   "rules": [
     {
@@ -39,5 +43,6 @@ Other top level definition properties:
 
  - ```description``` gets the description of the Skrapr
  - ```blockedUrls``` url patterns that will be blocked from loading. Useful to block ads, tracking or heavy resources from loading. 
+ - ```shutdown``` a list of tasks that will be run after the main flow is complete.
  - ```schedule``` defines a schedule for repeating definitions
  

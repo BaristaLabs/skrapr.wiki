@@ -58,6 +58,32 @@ This task injects the specified stylesheet onto the current page. Useful to high
 }
 ```
 
+# Scrape
+
+This task is designed to facilitate extraction of data from the current page.
+
+### Properties
+
+ - ```gather``` - Contains a JSON object. Each property contains a javascript expression that will be evaluated in the page context. Once the data is collected the object will be saved to the datastore.
+
+### Example.
+``` JSON
+{
+  "name": "Scrape",
+  "gather": {
+    "_id": "(function() { var fn = URI().filename(); return fn.endsWith('.html') ? URI().segment().slice(-2)[0] : fn; })();",
+    "url": "window.location.toString()",
+    "sku": "$('div.product-title .sku span').text()",
+    "title": "$('div.product-title span:eq(0)').text()",
+    "description": "$('div.short_description').text().trim()",
+    "price": "$('div.js-prices-box span#store_price').text()",
+    "details": "$('div.details ul li').map(function() { return $(this).text(); }).get();",
+    "colors": "$('li.color-swatch label').map(function() { return { title: $(this).attr('title'), swatchUrl: $(this).find('img').attr('src'), imageUrl: $('img.zoomImg').attr('src') }; }).get()",
+    "sizes": "$('li.size-swatch label').map(function() { return { size: $(this).attr('title'), inStock: !$(this).parent().hasClass('size-disabled') }; }).get()"
+  }
+}
+```
+
 # TemplatedSubFlow
 
 This task contains one or more handlebars-based task templates that are populated with data from attributes defined on elements matching the selector.
